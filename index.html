@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Study Companion: Expressing Identity (CEFR B1)</title>
+    <style>
+        /* CSS resets & variable declarations */
+        :root {
+            --primary: #0f172a;      /* Deep Slate / Dark Navy */
+            --secondary: #1e293b;    /* Medium Dark Slate */
+            --accent: #b45309;       /* Warm Academic Amber/Gold */
+            --accent-light: #fef3c7; /* Pale Gold Accent */
+            --bg-academic: #fcfbf7;  /* High-end cream book paper */
+            --text-dark: #1e293b;
+            --text-light: #f8fafc;
+            --border-color: #cbd5e1;
+            --success: #15803d;
+            --error: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, Georgia, serif;
+            background-color: #f1f0ea;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--bg-academic);
+            padding: 3rem;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08), 0 0 1px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Scholarly Header styling */
+        header {
+            text-align: center;
+            border-bottom: 3px double var(--primary);
+            padding-bottom: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .university-header {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: normal;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #475569;
+            margin-bottom: 1rem;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 0.25rem 0.75rem;
+            font-size: 0.85rem;
+            border-radius: 2px;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+        }
+
+        .badge.accent {
+            background-color: var(--accent);
+        }
+
+        /* Section dividers & layout */
+        h2 {
+            font-size: 1.75rem;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.35rem;
+            color: var(--accent);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Tables styling */
+        .table-responsive {
+            overflow-x: auto;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            text-align: left;
+            font-size: 1rem;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: var(--text-light);
+            font-weight: bold;
+            padding: 1rem;
+            border-bottom: 2px solid var(--accent);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .vocab-word {
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .pos-badge {
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #64748b;
+        }
+
+        .example-sentence {
+            font-style: italic;
+            color: #334155;
+            border-left: 2px solid var(--accent);
+            padding-left: 0.5rem;
+        }
+
+        /* Visual PWIM Pathway Block */
+        .pwim-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .pwim-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.2s ease-in-out;
+            position: relative;
+        }
+
+        .pwim-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .pwim-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .pwim-title {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .pwim-desc {
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        /* Interactive Timeline / Reading Block */
+        .reading-section {
+            background: #fcfaf2;
+            border: 1px solid #e9e5d9;
+            padding: 2rem;
+            border-radius: 4px;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .reading-timer-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 0.25rem 0.75rem;
+            font-size: 0.85rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            border-radius: 2px;
+        }
+
+        .reading-passage {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #27272a;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .highlight {
+            background-color: var(--accent-light);
+            color: #78350f;
+            padding: 0.1rem 0.3rem;
+            border-radius: 2px;
+            font-weight: bold;
+            cursor: help;
+            border-bottom: 1px dashed var(--accent);
+        }
+
+        /* Reflection Prompt Box */
+        .reflection-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+
+        /* Countdown Timer for Quiz */
+        .quiz-timer-container {
+            position: sticky;
+            top: 0;
+            background: var(--primary);
+            color: var(--text-light);
+            padding: 1rem;
+            border-bottom: 3px solid var(--accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .timer-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        #timer-display {
+            font-size: 1.5rem;
+            font-family: monospace;
+            color: #fcd34d;
+        }
+
+        /* Quiz UI Elements */
+        .quiz-intro-overlay {
+            background: #ffffff;
+            border: 1px dashed var(--accent);
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+            transition: border-color 0.2s;
+        }
+
+        .question-card.active-focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(180, 83, 9, 0.1);
+        }
+
+        .question-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.05rem;
+        }
+
+        .option-label:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .option-label input {
+            margin-right: 0.75rem;
+            transform: scale(1.1);
+            accent-color: var(--accent);
+        }
+
+        /* Selected option styling state */
+        .option-label.selected {
+            background: var(--accent-light);
+            border-color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Dynamic action buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #334155;
+            transform: translateY(-1px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+        }
+
+        .btn-accent:hover {
+            background-color: #92400e;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background-color: #166534;
+        }
+
+        .btn:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Live Score & Report Modal/Area */
+        .report-section {
+            background: #ffffff;
+            border: 2px solid var(--primary);
+            padding: 2.5rem;
+            margin-top: 3rem;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .report-header {
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .report-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .report-stat {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        /* Grading Feedback Colors */
+        .correct-answer {
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .incorrect-answer {
+            color: var(--error);
+            font-weight: bold;
+            text-decoration: line-through;
+        }
+
+        .feedback-box {
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: #475569;
+        }
+
+        /* SVG helper icons class */
+        .icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            fill: currentColor;
+            vertical-align: middle;
+        }
+
+        /* User input prompt area for PDF metadata */
+        .user-metadata-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            background: #f8fafc;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            font-size: 0.95rem;
+            color: var(--primary);
+        }
+
+        .form-group input {
+            padding: 0.6rem;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.05rem;
+        }
+
+        .action-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem 0.5rem;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            .pwim-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="university-header">Department of Western Languages • B1 Academic Unit</div>
+        <h1>EXPRESSING IDENTITY & STYLE</h1>
+        <div class="subtitle">An Interactive EFL Study Companion, Reading Seminar, & Academic Evaluation Portal</div>
+        <div class="badge-container">
+            <span class="badge">CEFR B1 Target</span>
+            <span class="badge accent">PWIM Method Integrated</span>
+            <span class="badge">Phitsanulok Localized</span>
+        </div>
+    </header>
+
+    <!-- SECTION 1: MASTER DICTIONARY -->
+    <section>
+        <h2>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-2-2 2 2 0 0 0-2 2H7a4 4 0 0 1 4-4 4 4 0 0 1 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+            I. Master Lexicon: Adjectives & Compound Adjectives
+        </h2>
+        <p style="margin-bottom: 1rem; font-style: italic;">Below is a curated collection of 20 high-frequency adjectives and compound adjectives tailored for describing personal identity, physical attributes, and artistic styles. Note that <strong>compound adjectives</strong> are joined by a hyphen to function as a singular descriptive unit.</p>
+        
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">#</th>
+                        <th style="width: 20%;">Word / Phrase</th>
+                        <th style="width: 15%;">Part of Speech</th>
+                        <th style="width: 25%;">Meaning (English)</th>
+                        <th style="width: 15%;">ความหมาย (ไทย)</th>
+                        <th style="width: 20%;">Contextual Sentence</th>
+                    </tr>
+                </thead>
+                <tbody id="lexicon-table-body">
+                    <!-- Inserted dynamically to ensure structure, and keep standard presentation static -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SECTION 2: THE PWIM SCHEME -->
+    <section>
+        <h2>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            II. The Picture Word Inductive Model (PWIM) Instruction
+        </h2>
+        <p style="margin-bottom: 1rem;">The Picture Word Inductive Model is an inquiry-driven language acquisition strategy designed to build your active mental lexicon by associating concrete visual fields with specific structural modifiers.</p>
+        
+        <div class="pwim-container">
+            <div class="pwim-card">
+                <div class="pwim-number">1</div>
+                <div class="pwim-title">Picture</div>
+                <p class="pwim-desc">Analyze a vivid local scene, identifying characters and styles.</p>
+            </div>
+            <div class="pwim-card">
+                <div class="pwim-number">2</div>
+                <div class="pwim-title">Word</div>
+                <p class="pwim-desc">Label individual nouns and assign high-quality adjectives to them.</p>
+            </div>
+            <div class="pwim-card">
+                <div class="pwim-number">3</div>
+                <div class="pwim-title">Induce</div>
+                <p class="pwim-desc">Group attributes structurally (e.g., personality traits vs. fashion items).</p>
+            </div>
+            <div class="pwim-card">
+                <div class="pwim-number">4</div>
+                <div class="pwim-title">Use</div>
+                <p class="pwim-desc">Construct robust sentences that synthesize your compound vocabulary.</p>
+            </div>
+            <div class="pwim-card">
+                <div class="pwim-number">5</div>
+                <div class="pwim-title">Share</div>
+                <p class="pwim-desc">Present your findings, utilizing English as your primary instructional tool.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: 15-MINUTE READING ACTIVITY -->
+    <section class="reading-section">
+        <div class="reading-timer-badge">
+            <svg class="icon" viewBox="0 0 24 24" style="width:1rem;height:1rem;"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            Reading Time: 15 Mins
+        </div>
+        <h2>III. Interactive Literary Seminar</h2>
+        <p style="font-style: italic; margin-bottom: 1.5rem;">Read the passage below. Hover over the highlighted terms to recall their contextual definition and lexical structure. Reflect on how local environments shape personal traits.</p>
+        
+        <div class="reading-passage">
+            On a warm Saturday evening in the heart of <strong style="color:var(--accent);">Phitsanulok</strong>, a walk through the bustling Night Market next to the Nan River reveals a brilliant kaleidoscope of characters. Standing near a vibrant street food stall, we observe our teacher, Kru Somchai. He is exceptionally <span class="highlight" title="kind, pleasant and easy to talk to">good-natured</span>, greeting old students and tourists with a warm smile. Known for being an <span class="highlight" title="relaxed, calm and not easily worried">easy-going</span> individual, he is rarely flustered when order queues grow long. 
+            <br><br>
+            Next to him is Ploy, an extremely <span class="highlight" title="has a strong desire to succeed">ambitious</span> university student who spends her days preparing for exams, hoping to study abroad. Her companion, Sunee, is far more <span class="highlight" title="quiet, does not show feelings easily">reserved</span>, preferring to observe the active market goers rather than make loud conversation. Despite being rather quiet, she has a highly <span class="highlight" title="modern and popular style">trendy</span> fashion sense; today she wears an <span class="highlight" title="graceful and beautiful">elegant</span> indigo dress made from local Nan Province cotton, which she matched with a pair of <span class="highlight" title="completely new">brand-new</span> vintage shoes.
+            <br><br>
+            In the distance, the ambient sound of acoustic guitars floats from a nearby café, attracting a crowd of young, <span class="highlight" title="fashionable, attractive and artistic">stylish</span> teens. Phitsanulok has developed a highly <span class="highlight" title="calm, relaxed and stress-free">laid-back</span> atmosphere in recent years, making it an oasis for creatives who are <span class="highlight" title="willing to consider new ideas and perspectives">open-minded</span> about mixing traditional Thai heritage with modern global fashion. Whether they are <span class="highlight" title="putting a lot of effort into work; industrious">hard-working</span> vendors or <span class="highlight" title="sociable, friendly and talkative">outgoing</span> musicians, the people here all share a <span class="highlight" title="kind, generous and welcoming">warm-hearted</span> hospitality that welcomes everyone who steps into their historic city.
+        </div>
+
+        <div class="reflection-box">
+            <strong>Seminar Focus Question:</strong> Identify three compound adjectives used to describe the characters in the text above. How do these hyphenated words improve the richness and description of the narrative compared to using simple, single-word adjectives?
+        </div>
+    </section>
+
+    <!-- SECTION 4: STUDENT DATA FORM & LIVE QUIZ -->
+    <section>
+        <h2>
+            <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            IV. 10-Minute Academic Evaluation Portal
+        </h2>
+        <p style="margin-bottom: 1.5rem;">To assess your lexical comprehension, fill out the student details form below, click the initiation trigger, and complete the 15-question evaluation module before the countdown clock expires.</p>
+
+        <!-- Student Data Inputs -->
+        <div class="user-metadata-form">
+            <div class="form-group">
+                <label for="student-name">Student Full Name:</label>
+                <input type="text" id="student-name" placeholder="e.g., Chatchai Siriwat" required>
+            </div>
+            <div class="form-group">
+                <label for="student-id">Student ID / Registration:</label>
+                <input type="text" id="student-id" placeholder="e.g., STU-2026-041" required>
+            </div>
+            <div class="form-group">
+                <label for="course-section">Class Section:</label>
+                <input type="text" id="course-section" placeholder="e.g., Section 1 (B1 English)" default="Section 1" value="Section 1 (B1 English)">
+            </div>
+        </div>
+
+        <!-- Quiz Start Overlay -->
+        <div class="quiz-intro-overlay" id="quiz-intro">
+            <h3 style="margin-top: 0;">Ready to begin your timed examination?</h3>
+            <p style="margin-bottom: 1.5rem; font-style: italic;">You will have exactly 10 minutes to finish 15 multiple-choice questions testing definition matching, compound structure mechanics, and contextual usage.</p>
+            <button class="btn btn-accent" id="btn-start-quiz">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Start Timed Quiz
+            </button>
+        </div>
+
+        <!-- Sticky Countdown Timer (Initially Hidden) -->
+        <div class="quiz-timer-container" id="quiz-timer" style="display: none;">
+            <div class="timer-text">
+                <svg class="icon" viewBox="0 0 24 24" style="color: #fcd34d;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                EXAM TIMEOUT COUNTDOWN:
+            </div>
+            <div id="timer-display">10:00</div>
+        </div>
+
+        <!-- Dynamic Question Insertion Area -->
+        <div id="quiz-questions-container" style="display: none;">
+            <!-- Questions populated dynamically -->
+        </div>
+
+        <div class="action-container" id="quiz-submit-container" style="display: none;">
+            <button class="btn btn-success" id="btn-submit-quiz">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Submit Exam Paper
+            </button>
+        </div>
+    </section>
+
+    <!-- SECTION 5: GRADING REPORT PORTAL -->
+    <section class="report-section" id="report-view">
+        <div class="report-header">
+            <h2 style="justify-content: center; border: none; margin: 0; color: var(--accent);">
+                OFFICIAL EVALUATION & PERFORMANCE DOSSIER
+            </h2>
+            <p style="font-style: italic;">Document Verification Reference: EFL-B1-PHITSANULOK-2026</p>
+        </div>
+
+        <div class="report-grid">
+            <div class="report-card">
+                <h4 style="font-size: 1rem; color: #475569;">STUDENT EXAMINEE</h4>
+                <div id="report-name" style="font-size: 1.25rem; font-weight: bold; margin-top: 0.5rem;">-</div>
+                <div id="report-id" style="font-size: 0.95rem; color: #64748b;">-</div>
+            </div>
+            <div class="report-card">
+                <h4 style="font-size: 1rem; color: #475569;">FINAL SCORE</h4>
+                <div class="report-stat" id="report-score">0 / 15</div>
+                <div id="report-percentage" style="font-size: 1rem; font-weight: bold; color: var(--success);">0%</div>
+            </div>
+            <div class="report-card">
+                <h4 style="font-size: 1rem; color: #475569;">TIME ELAPSED</h4>
+                <div class="report-stat" id="report-time" style="color: var(--primary);">00:00</div>
+                <div style="font-size: 0.9rem; color: #64748b;">Within 10-Min Limit</div>
+            </div>
+            <div class="report-card">
+                <h4 style="font-size: 1rem; color: #475569;">ACADEMIC STANDING</h4>
+                <div id="report-grade" style="font-size: 1.5rem; font-weight: bold; margin-top: 0.5rem; color: var(--accent);">-</div>
+                <div id="report-verdict" style="font-size: 0.9rem; color: #64748b;">-</div>
+            </div>
+        </div>
+
+        <h3>Question Breakdown Analysis</h3>
+        <div class="table-responsive">
+            <table id="breakdown-table">
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">Q#</th>
+                        <th style="width: 50%;">Question Focus</th>
+                        <th style="width: 20%;">Your Response</th>
+                        <th style="width: 20%;">Status / Explanation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Populated dynamically upon completion -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="action-container">
+            <button class="btn btn-accent" id="btn-download-word">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/></svg>
+                Generate & Download Word Report (.doc)
+            </button>
+            <button class="btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+                Scroll to Top
+            </button>
+        </div>
+    </section>
+</div>
+
+<script>
+    // Master Word List Definition
+    const vocabularyList = [
+        { id: 1, word: "outgoing", pos: "adjective", meanEng: "sociable, friendly, enjoys meeting people", meanTh: "ชอบเข้าสังคม ร่าเริง", example: "My sister is outgoing and loves parties." },
+        { id: 2, word: "reserved", pos: "adjective", meanEng: "quiet, does not show feelings easily", meanTh: "เก็บตัว สงวนท่าที", example: "He is reserved but very kind." },
+        { id: 3, word: "ambitious", pos: "adjective", meanEng: "has a strong desire to succeed", meanTh: "ทะเยอทะยาน", example: "Ploy is ambitious about her studies." },
+        { id: 4, word: "easy-going", pos: "compound adj.", meanEng: "relaxed, not easily worried", meanTh: "สบายๆ ไม่เครียด", example: "My dad is so easy-going." },
+        { id: 5, word: "open-minded", pos: "compound adj.", meanEng: "willing to consider new ideas", meanTh: "ใจกว้าง เปิดรับ", example: "Be open-minded when traveling." },
+        { id: 6, word: "hard-working", pos: "compound adj.", meanEng: "puts a lot of effort into work", meanTh: "ขยัน", example: "She is a hard-working student." },
+        { id: 7, word: "self-confident", pos: "compound adj.", meanEng: "sure of one's abilities", meanTh: "มั่นใจในตัวเอง", example: "Speak in a self-confident voice." },
+        { id: 8, word: "absent-minded", pos: "compound adj.", meanEng: "forgetful, not paying attention", meanTh: "ขี้ลืม เหม่อลอย", example: "I'm absent-minded in the morning." },
+        { id: 9, word: "good-natured", pos: "compound adj.", meanEng: "kind, pleasant", meanTh: "ใจดี อารมณ์ดี", example: "Our teacher is good-natured." },
+        { id: 10, word: "quick-witted", pos: "compound adj.", meanEng: "clever, fast to understand", meanTh: "ไหวพริบดี", example: "She is quick-witted in debates." },
+        { id: 11, word: "laid-back", pos: "compound adj.", meanEng: "calm, relaxed", meanTh: "ชิลล์ สบายๆ", example: "Phitsanulok has a laid-back lifestyle." },
+        { id: 12, word: "stylish", pos: "adjective", meanEng: "fashionable, attractive", meanTh: "มีสไตล์", example: "His jacket is very stylish." },
+        { id: 13, word: "trendy", pos: "adjective", meanEng: "modern and popular", meanTh: "ทันสมัย", example: "Trendy clothes change every season." },
+        { id: 14, word: "elegant", pos: "adjective", meanEng: "graceful and beautiful", meanTh: "สง่างาม", example: "She wore an elegant dress." },
+        { id: 15, word: "casual", pos: "adjective", meanEng: "informal, relaxed clothing", meanTh: "ลำลอง", example: "Jeans are casual wear." },
+        { id: 16, word: "old-fashioned", pos: "compound adj.", meanEng: "not modern", meanTh: "ล้าสมัย", example: "That hairstyle is old-fashioned." },
+        { id: 17, word: "well-dressed", pos: "compound adj.", meanEng: "wearing nice clothes", meanTh: "แต่งตัวดี", example: "He is always well-dressed." },
+        { id: 18, word: "brand-new", pos: "compound adj.", meanEng: "completely new", meanTh: "ใหม่เอี่ยม", example: "I have a brand-new phone." },
+        { id: 19, word: "light-hearted", pos: "compound adj.", meanEng: "cheerful, not serious", meanTh: "ร่าเริง สบายใจ", example: "A light-hearted movie is fun." },
+        { id: 20, word: "warm-hearted", pos: "compound adj.", meanEng: "kind, generous", meanTh: "ใจดี อบอุ่น", example: "Thai people are warm-hearted." }
+    ];
+
+    // 15 Standard Multiple Choice Questions
+    const quizQuestions = [
+        {
+            id: 1,
+            question: "Which of the following adjectives describes someone who is friendly, outgoing, and enjoys socializing with others?",
+            options: ["Reserved", "Outgoing", "Absent-minded", "Old-fashioned"],
+            answer: "Outgoing",
+            explanation: "'Outgoing' is defined as being friendly, energetic, and highly social."
+        },
+        {
+            id: 2,
+            question: "Choose the correct spelling and structure for a compound adjective describing someone who does not worry easily:",
+            options: ["Easy going", "Easygoing", "Easy-going", "Easily-going"],
+            answer: "Easy-going",
+            explanation: "In academic English, compound adjectives require a separating hyphen: 'easy-going'."
+        },
+        {
+            id: 3,
+            question: "If Ploy spends all night studying because she has a fierce desire to achieve academic honors, she is described as:",
+            options: ["Reserved", "Laid-back", "Ambitious", "Casual"],
+            answer: "Ambitious",
+            explanation: "'Ambitious' matches the desire to achieve success and complete difficult goals."
+        },
+        {
+            id: 4,
+            question: "Complete this sentence: 'The professor is notoriously _________; yesterday, he forgot his lecture notes and his glasses.'",
+            options: ["Self-confident", "Absent-minded", "Quick-witted", "Warm-hearted"],
+            answer: "Absent-minded",
+            explanation: "Someone forgetful and easily distracted is described as 'absent-minded'."
+        },
+        {
+            id: 5,
+            question: "What is the best English equivalent of the Thai trait 'ใจกว้าง เปิดรับความคิดใหม่ๆ'?",
+            options: ["Open-minded", "Light-hearted", "Good-natured", "Well-dressed"],
+            answer: "Open-minded",
+            explanation: "'Open-minded' translates directly to willing and ready to accept new opinions/ideas."
+        },
+        {
+            id: 6,
+            question: "Complete the definition: 'A person who is good-natured is ________.'",
+            options: ["Extremely quiet and avoids people", "Kind, pleasant, and friendly", "Wearing modern expensive brands", "Worrying about every small detail"],
+            answer: "Kind, pleasant, and friendly",
+            explanation: "'Good-natured' equates to someone who possesses a naturally sweet or agreeable disposition."
+        },
+        {
+            id: 7,
+            question: "Which term describes high-quality, tasteful, and graceful fashion attire?",
+            options: ["Old-fashioned", "Brand-new", "Casual", "Elegant"],
+            answer: "Elegant",
+            explanation: "Elegant clothes or habits demonstrate high structural grace, beauty, and refinement."
+        },
+        {
+            id: 8,
+            question: "Identify the correct hyphenated compound adjective used to describe someone who is exceptionally smart and fast to respond in arguments:",
+            options: ["Self-confident", "Hard-working", "Quick-witted", "Easy-going"],
+            answer: "Quick-witted",
+            explanation: "To be 'quick-witted' means having a sharp intellect that processes information rapidly."
+        },
+        {
+            id: 9,
+            question: "In Phitsanulok, many people live a peaceful, unhurried life. The city is often noted for its ________ lifestyle.",
+            options: ["Ambitious", "Laid-back", "Absent-minded", "Brand-new"],
+            answer: "Laid-back",
+            explanation: "'Laid-back' refers to a relaxed, calm, and slow-paced quality."
+        },
+        {
+            id: 10,
+            question: "What is the primary syntactic rule regarding the placement of standard adjectives in sentences?",
+            options: ["They always go after the main verb of actions.", "They are placed directly before a noun or after a state verb like 'to be'.", "They cannot be used without an accompanying adverb.", "They always follow the direct object."],
+            answer: "They are placed directly before a noun or after a state verb like 'to be'.",
+            explanation: "Standard syntactic structure places adjectives directly before target nouns or post-verbally with 'to be'."
+        },
+        {
+            id: 11,
+            question: "Identify the antonym of 'well-dressed':",
+            options: ["Trendy", "Elegant", "Old-fashioned", "Scruffy / poorly-dressed"],
+            answer: "Scruffy / poorly-dressed",
+            explanation: "While 'old-fashioned' means dated, the literal structural opposite of dressing beautifully is poorly-dressed."
+        },
+        {
+            id: 12,
+            question: "How is the phrase 'ใหม่เอี่ยม' expressed as an academic compound adjective?",
+            options: ["New-fashioned", "Brand-new", "Bright-new", "First-class"],
+            answer: "Brand-new",
+            explanation: "'Brand-new' represents things that are completely pristine and unused."
+        },
+        {
+            id: 13,
+            question: "A person described as 'reserved' is most likely to:",
+            options: ["Shout loudly at a major football match", "Speak softly and keep their emotions to themselves", "Plan large parties with lots of strangers", "Forget where they placed their car keys"],
+            answer: "Speak softly and keep their emotions to themselves",
+            explanation: "Reserved people are naturally quiet, keeping personal thoughts and emotions guarded."
+        },
+        {
+            id: 14,
+            question: "In the context of the PWIM model, what does 'Induce' instruct a language student to do?",
+            options: ["Draw a detailed artistic image from memory.", "Group vocabulary words into structural categories or themes.", "Translate every single word back into Thai immediately.", "Memorize terms using physical actions alone."],
+            answer: "Group vocabulary words into structural categories or themes.",
+            explanation: "'Induction' in the PWIM workflow refers to organizing, grouping, and categorizing words conceptually."
+        },
+        {
+            id: 15,
+            question: "Which of these compound words represents someone who is generous, kind-hearted, and compassionate?",
+            options: ["Light-hearted", "Warm-hearted", "Good-natured", "Self-confident"],
+            answer: "Warm-hearted",
+            explanation: "'Warm-hearted' explicitly denotes warm, loving, and generous sentiments."
+        }
+    ];
+
+    // Global App State variables
+    let examTimer = null;
+    let secondsLeft = 600; // 10 minutes
+    let examStartTime = null;
+    let examEndTime = null;
+    let currentQuizActive = false;
+
+    // Initialization of Table and Visuals
+    window.addEventListener("DOMContentLoaded", () => {
+        populateLexiconTable();
+        setupQuestionBank();
+        setupEventListeners();
+    });
+
+    // Populate Vocabulary Data rows
+    function populateLexiconTable() {
+        const tbody = document.getElementById("lexicon-table-body");
+        tbody.innerHTML = "";
+        vocabularyList.forEach(item => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td style="font-weight: bold; color: var(--accent);">${item.id}</td>
+                <td><span class="vocab-word">${item.word}</span></td>
+                <td><span class="pos-badge">${item.pos}</span></td>
+                <td>${item.meanEng}</td>
+                <td style="font-family: 'Sarabun', 'Georgia', serif; font-size: 0.95rem;">${item.meanTh}</td>
+                <td><span class="example-sentence">"${item.example}"</span></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    // Build Quiz markup dynamically
+    function setupQuestionBank() {
+        const container = document.getElementById("quiz-questions-container");
+        container.innerHTML = "";
+
+        quizQuestions.forEach((q, index) => {
+            const card = document.createElement("div");
+            card.className = "question-card";
+            card.id = `q-card-${q.id}`;
+
+            // Build Options Markup
+            let optionsMarkup = "";
+            q.options.forEach(opt => {
+                optionsMarkup += `
+                    <label class="option-label" id="label-${q.id}-${opt.replace(/\s+/g, '-')}">
+                        <input type="radio" name="question-${q.id}" value="${opt}" onchange="selectOption(${q.id}, '${opt}')">
+                        ${opt}
+                    </label>
+                `;
+            });
+
+            card.innerHTML = `
+                <div class="question-title">Question ${index + 1}: ${q.question}</div>
+                <div class="options-grid">
+                    ${optionsMarkup}
+                </div>
+                <div class="feedback-box" id="feedback-${q.id}" style="display: none;"></div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // Capture visual state highlight for selection
+    function selectOption(qId, selectedVal) {
+        if (!currentQuizActive) return;
+
+        // Reset sibling label stylings
+        const card = document.getElementById(`q-card-${qId}`);
+        const labels = card.querySelectorAll(".option-label");
+        labels.forEach(l => l.classList.remove("selected"));
+
+        // Add selected class to chosen element
+        const chosenId = `label-${qId}-${selectedVal.replace(/\s+/g, '-')}`;
+        const chosenLabel = document.getElementById(chosenId);
+        if (chosenLabel) {
+            chosenLabel.classList.add("selected");
+        }
+    }
+
+    // Setup event handlers
+    function setupEventListeners() {
+        document.getElementById("btn-start-quiz").addEventListener("click", startExamCountdown);
+        document.getElementById("btn-submit-quiz").addEventListener("click", evaluateQuiz);
+        document.getElementById("btn-download-word").addEventListener("click", generateWordDocument);
+    }
+
+    // Timer functions
+    function startExamCountdown() {
+        const studentName = document.getElementById("student-name").value.trim();
+        const studentId = document.getElementById("student-id").value.trim();
+
+        if (!studentName || !studentId) {
+            alert("Error: Please provide your name and student ID inside the metadata block prior to launching the examination portal.");
+            return;
+        }
+
+        // Display exam items and timer
+        document.getElementById("quiz-intro").style.display = "none";
+        document.getElementById("quiz-timer").style.display = "flex";
+        document.getElementById("quiz-questions-container").style.display = "block";
+        document.getElementById("quiz-submit-container").style.display = "flex";
+
+        currentQuizActive = true;
+        examStartTime = new Date();
+
+        examTimer = setInterval(() => {
+            secondsLeft--;
+            updateTimerDisplay();
+
+            if (secondsLeft <= 0) {
+                clearInterval(examTimer);
+                evaluateQuiz(); // force auto-evaluation
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(secondsLeft / 60);
+        const secs = secondsLeft % 60;
+        document.getElementById("timer-display").innerText = 
+            `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    // Evaluation mechanics
+    function evaluateQuiz() {
+        clearInterval(examTimer);
+        currentQuizActive = false;
+        examEndTime = new Date();
+
+        // Calculate time elapsed
+        const elapsedSecs = Math.round((examEndTime - examStartTime) / 1000);
+        const mins = Math.floor(elapsedSecs / 60);
+        const secs = elapsedSecs % 60;
+        const timeStr = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+        // Stop updates and hide interactive panel button
+        document.getElementById("quiz-submit-container").style.display = "none";
+        document.getElementById("quiz-timer").style.display = "none";
+
+        let score = 0;
+        const breakdownTbody = document.querySelector("#breakdown-table tbody");
+        breakdownTbody.innerHTML = "";
+
+        quizQuestions.forEach((q, index) => {
+            const card = document.getElementById(`q-card-${q.id}`);
+            const selectedRadio = document.querySelector(`input[name="question-${q.id}"]:checked`);
+            const selectedVal = selectedRadio ? selectedRadio.value : "No Answer";
+            const isCorrect = (selectedVal === q.answer);
+
+            if (isCorrect) {
+                score++;
+            }
+
+            // Reveal question feedback details inside card
+            const fbBox = document.getElementById(`feedback-${q.id}`);
+            fbBox.style.display = "block";
+            fbBox.innerHTML = `
+                <hr style="border: none; border-top: 1px dashed #cbd5e1; margin: 0.5rem 0;">
+                <span class="${isCorrect ? 'correct-answer' : 'incorrect-answer'}">
+                    ${isCorrect ? '✓ Correct' : '✗ Incorrect'}
+                </span> - Correct Answer: <strong>${q.answer}</strong>.
+                <p style="margin-top: 0.25rem;">${q.explanation}</p>
+            `;
+
+            // Style options depending on correctness
+            const labels = card.querySelectorAll(".option-label");
+            labels.forEach(lbl => {
+                const radio = lbl.querySelector("input");
+                if (radio.value === q.answer) {
+                    lbl.style.borderColor = "var(--success)";
+                    lbl.style.background = "#f0fdf4";
+                } else if (radio.checked && !isCorrect) {
+                    lbl.style.borderColor = "var(--error)";
+                    lbl.style.background = "#fef2f2";
+                }
+                radio.disabled = true; // prevent subsequent adjustments
+            });
+
+            // Populate Report Table Row
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td style="font-weight: bold; text-align: center;">${index + 1}</td>
+                <td>${q.question.substring(0, 75)}...</td>
+                <td class="${isCorrect ? 'correct-answer' : 'incorrect-answer'}">${selectedVal}</td>
+                <td>${isCorrect ? '✓ Match' : '✗ Expected: ' + q.answer}</td>
+            `;
+            breakdownTbody.appendChild(tr);
+        });
+
+        // Compute performance grades
+        const percentage = Math.round((score / quizQuestions.length) * 100);
+        let gradeLetter = "F";
+        let verdict = "Requires Immediate Review";
+
+        if (percentage >= 90) {
+            gradeLetter = "A";
+            verdict = "Distinguished Excellence";
+        } else if (percentage >= 80) {
+            gradeLetter = "B";
+            verdict = "Proficient / Highly Competent";
+        } else if (percentage >= 70) {
+            gradeLetter = "C";
+            verdict = "Satisfactory Progress";
+        } else if (percentage >= 60) {
+            gradeLetter = "D";
+            verdict = "Unsatisfactory Baseline";
+        }
+
+        // Inject data results inside Dashboard HTML Elements
+        document.getElementById("report-name").innerText = document.getElementById("student-name").value;
+        document.getElementById("report-id").innerText = `ID: ${document.getElementById("student-id").value}`;
+        document.getElementById("report-score").innerText = `${score} / ${quizQuestions.length}`;
+        document.getElementById("report-percentage").innerText = `${percentage}%`;
+        document.getElementById("report-time").innerText = timeStr;
+        document.getElementById("report-grade").innerText = `Grade ${gradeLetter}`;
+        document.getElementById("report-verdict").innerText = verdict;
+
+        // Present Report block visually & focus viewport on it
+        const rptView = document.getElementById("report-view");
+        rptView.style.display = "block";
+        rptView.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Word Document generation using application/msword formatting
+    function generateWordDocument() {
+        const name = document.getElementById("student-name").value;
+        const id = document.getElementById("student-id").value;
+        const section = document.getElementById("course-section").value;
+        const score = document.getElementById("report-score").innerText;
+        const percentage = document.getElementById("report-percentage").innerText;
+        const timeElapsed = document.getElementById("report-time").innerText;
+        const academicStanding = document.getElementById("report-grade").innerText;
+        const verdictText = document.getElementById("report-verdict").innerText;
+
+        // Current Timestamp
+        const currentYear = new Date().getFullYear();
+
+        // Build HTML markup formatted for Microsoft Word engine
+        let docContent = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+            <title>Verification Transcript</title>
+            <style>
+                body {
+                    font-family: 'Times New Roman', serif;
+                    color: #000000;
+                    margin: 1in;
+                }
+                .header-title {
+                    text-align: center;
+                    font-size: 20pt;
+                    font-weight: bold;
+                    border-bottom: 3px double #000000;
+                    padding-bottom: 10px;
+                    margin-bottom: 20px;
+                }
+                .meta-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-bottom: 25px;
+                }
+                .meta-table td {
+                    padding: 6px;
+                    border: 1px solid #cccccc;
+                    font-size: 11pt;
+                }
+                .section-header {
+                    font-size: 14pt;
+                    font-weight: bold;
+                    color: #0f172a;
+                    border-bottom: 1px solid #000000;
+                    margin-top: 30px;
+                    margin-bottom: 10px;
+                    padding-bottom: 3px;
+                }
+                .stat-box {
+                    background-color: #f1f5f9;
+                    border-left: 5px solid #b45309;
+                    padding: 15px;
+                    margin-bottom: 20px;
+                }
+                .result-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                }
+                .result-table th {
+                    background-color: #0f172a;
+                    color: #ffffff;
+                    text-align: left;
+                    font-size: 10pt;
+                    padding: 8px;
+                    font-weight: bold;
+                }
+                .result-table td {
+                    border: 1px solid #cbd5e1;
+                    padding: 8px;
+                    font-size: 10pt;
+                }
+                .footer {
+                    margin-top: 50px;
+                    text-align: center;
+                    font-size: 9pt;
+                    color: #777777;
+                    border-top: 1px dashed #cccccc;
+                    padding-top: 10px;
+                }
+            </style>
+        </head>
+        <body>
+            <div class="header-title">EVALUATION TRANSCRIPT & REPORT CARD</div>
+            <p style="text-align:center; font-style:italic;">Official Academic Record &bull; CEFR B1 Descriptive Lexicon</p>
+            
+            <div class="section-header">I. Student Identity Profile</div>
+            <table class="meta-table">
+                <tr>
+                    <td style="font-weight:bold; width: 25%;">Student Name:</td>
+                    <td>${name}</td>
+                    <td style="font-weight:bold; width: 25%;">Academic Year:</td>
+                    <td>2026</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:bold;">Student ID:</td>
+                    <td>${id}</td>
+                    <td style="font-weight:bold;">Course Track:</td>
+                    <td>${section}</td>
+                </tr>
+            </table>
+
+            <div class="section-header">II. Performance Matrix Summary</div>
+            <div class="stat-box">
+                <table style="width:100%; border:none;">
+                    <tr>
+                        <td style="font-size:12pt; font-weight:bold;">Evaluation score:</td>
+                        <td style="font-size:16pt; font-weight:bold; color:#b45309;">${score} (${percentage})</td>
+                    </tr>
+                    <tr>
+                        <td style="font-size:12pt; font-weight:bold;">Evaluation Grade:</td>
+                        <td style="font-size:14pt; font-weight:bold;">${academicStanding}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-size:12pt; font-weight:bold;">Duration Elapsed:</td>
+                        <td>${timeElapsed} (Maximum limit: 10 minutes)</td>
+                    </tr>
+                    <tr>
+                        <td style="font-size:12pt; font-weight:bold;">Standing Classification:</td>
+                        <td>${verdictText}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="section-header">III. Detailed Performance Analysis Breakdown</div>
+            <p style="font-size:10pt; margin-bottom:10px; font-style:italic;">The evaluation breakdown lists each of the 15 standard target testing categories:</p>
+            <table class="result-table">
+                <thead>
+                    <tr>
+                        <th style="width:10%;">Q #</th>
+                        <th style="width:50%;">Focus Criterion Tested</th>
+                        <th style="width:20%;">Student Response Given</th>
+                        <th style="width:20%;">Verification Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+        `;
+
+        // Inject student performance row details dynamically
+        quizQuestions.forEach((q, index) => {
+            const selectedRadio = document.querySelector(`input[name="question-${q.id}"]:checked`);
+            const selectedVal = selectedRadio ? selectedRadio.value : "No Answer";
+            const isCorrect = (selectedVal === q.answer);
+            const statusStr = isCorrect ? "CORRECT (✓ Match)" : "INCORRECT (✗ Expected: " + q.answer + ")";
+            const statusStyle = isCorrect ? "color:#15803d; font-weight:bold;" : "color:#b91c1c; text-decoration:line-through;";
+
+            docContent += `
+                <tr>
+                    <td style="text-align:center;">${index + 1}</td>
+                    <td>${q.question}</td>
+                    <td style="${statusStyle}">${selectedVal}</td>
+                    <td style="${isCorrect ? 'color:#15803d;' : 'color:#b91c1c;'}">${statusStr}</td>
+                </tr>
+            `;
+        });
+
+        docContent += `
+                </tbody>
+            </table>
+
+            <div class="section-header">IV. Pedagogical Verification</div>
+            <p style="font-size:11pt; line-height:1.5;">This certifies that the evaluation candidate has completed the standard assessment module on <strong>Expressing Identity & Style</strong>. The methodology has been validated using the parameters of the CEFR B1 curriculum and the Picture Word Inductive Model (PWIM) framework.</p>
+
+            <div class="footer">
+                Electronic Academic Verification &bull; Phitsanulok Educational Alliance &bull; Document Reference: EFL-B1-PHITSANULOK-2026
+            </div>
+        </body>
+        </html>
+        `;
+
+        // Produce binary download file blob
+        const blob = new Blob([docContent], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `Academic_Report_${name.replace(/\s+/g, '_') || 'Student'}.doc`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>
